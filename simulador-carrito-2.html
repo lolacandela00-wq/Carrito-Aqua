@@ -1,0 +1,108 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Carrito</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #007db2;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-height: 60px;
+    }
+    h1 {
+      color: white;
+      margin: 0;
+      font-size: 1.5em;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    .product label {
+      flex: 1;
+    }
+    .product input {
+      width: 60px;
+      text-align: center;
+    }
+    .total {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #007db2;
+      color: white;
+      font-size: 1.2em;
+      text-align: center;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="1.png" alt="Logo">
+  <h1>Simulador de Carrito</h1>
+</header>
+
+<div class="container">
+  <form id="carritoForm">
+    <div class="product"><label>Paquete básico - $620000</label><input type="number" value="0" min="0" data-precio="620000"></div>
+    <div class="product"><label>Cumpleañero adicional - $62000</label><input type="number" value="0" min="0" data-precio="62000"></div>
+    <div class="product"><label>Profesor o camarera adicional - $32000</label><input type="number" value="0" min="0" data-precio="32000"></div>
+    <div class="product"><label>Transporte (ida y vuelta) - $160000</label><input type="number" value="0" min="0" data-precio="160000"></div>
+    <div class="product"><label>Inflables - $50000</label><input type="number" value="0" min="0" data-precio="50000"></div>
+    <div class="product"><label>Plaza blanda - $30000</label><input type="number" value="0" min="0" data-precio="30000"></div>
+    <div class="product"><label>Maquillaje artístico (hasta 30 chicos) - $57000</label><input type="number" value="0" min="0" data-precio="57000"></div>
+    <div class="product"><label>Maquillaje con glitter (hasta 30 chicos) - $62000</label><input type="number" value="0" min="0" data-precio="62000"></div>
+    <div class="product"><label>Tatuajes con aerógrafo (hasta 30 chicos) - $72000</label><input type="number" value="0" min="0" data-precio="72000"></div>
+    <div class="product"><label>Kermés por stand (mínimo 3, máximo 5) - $35000</label><input type="number" value="0" min="0" data-precio="35000"></div>
+    <div class="product"><label>Mesa Metegol / ping pong / tejo - $35000</label><input type="number" value="0" min="0" data-precio="35000"></div>
+    <div class="product"><label>Combo 3 mesas - $90000</label><input type="number" value="0" min="0" data-precio="90000"></div>
+    <div class="product"><label>Hora adicional de salón (sin animación) - $250000</label><input type="number" value="0" min="0" data-precio="250000"></div>
+    <div class="product"><label>Hora adicional del personal - $15000</label><input type="number" value="0" min="0" data-precio="15000"></div>
+  </form>
+
+  <div class="total">
+    Total: $<span id="total">0</span>
+  </div>
+</div>
+
+<script>
+  const inputs = document.querySelectorAll('input[data-precio]');
+  const totalSpan = document.getElementById('total');
+
+  function calcularTotal() {
+    let total = 0;
+    inputs.forEach(input => {
+      const cantidad = parseInt(input.value) || 0;
+      const precio = parseInt(input.dataset.precio);
+      total += cantidad * precio;
+    });
+    totalSpan.textContent = total.toLocaleString('es-AR');
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener('input', calcularTotal);
+  });
+</script>
+
+</body>
+</html>
